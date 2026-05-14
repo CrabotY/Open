@@ -408,6 +408,22 @@ export class Config {
           cost: () => 0n,
         };
         break;
+      case UnitType.Airport:
+        info = {
+          cost: this.costWrapper(
+            (numUnits: number) =>
+              Math.min(2_000_000, Math.pow(2, numUnits) * 250_000),
+            UnitType.Airport,
+          ),
+          constructionDuration: this.instantBuild() ? 0 : 5 * 10,
+          upgradable: false,
+        };
+        break;
+      case UnitType.Airplane:
+        info = {
+          cost: () => 0n,
+        };
+        break;
       default:
         assertNever(type);
     }
@@ -543,6 +559,15 @@ export class Config {
       return 0;
     }
     return 3;
+  }
+  airplaneMaxNumber(): number {
+    if (this.isUnitDisabled(UnitType.Airplane)) {
+      return 0;
+    }
+    return 3;
+  }
+  airplaneAttackAmount(attacker: Player): number {
+    return Math.floor(attacker.troops() / 5);
   }
   numSpawnPhaseTurns(): number {
     if (this._gameConfig.gameType === GameType.Singleplayer) {

@@ -49,6 +49,7 @@ import {
   GameUpdateType,
   PlayerUpdate,
 } from "./GameUpdates";
+import { canBuildAirplane } from "./AirportUtils";
 import {
   bestShoreDeploymentSource,
   canBuildTransportShip,
@@ -1214,7 +1215,10 @@ export class PlayerImpl implements Player {
       case UnitType.SAMLauncher:
       case UnitType.City:
       case UnitType.Factory:
+      case UnitType.Airport:
         return this.landBasedStructureSpawn(targetTile, validTiles);
+      case UnitType.Airplane:
+        return canBuildAirplane(this.mg, this, targetTile);
       default:
         assertNever(unitType);
     }

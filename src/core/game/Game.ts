@@ -39,6 +39,11 @@ export type TransportShipState = {
   troops: number;
 };
 
+export type AirplaneState = {
+  isRetreating: boolean;
+  troops: number;
+};
+
 export const AllPlayers = "AllPlayers" as const;
 
 // export type GameUpdates = Record<GameUpdateType, GameUpdate[]>;
@@ -341,6 +346,8 @@ export enum UnitType {
   MIRVWarhead = "MIRV Warhead",
   Train = "Train",
   Factory = "Factory",
+  Airport = "Airport",
+  Airplane = "Airplane",
 }
 
 export enum TrainType {
@@ -370,6 +377,7 @@ export const Structures = unitTypeGroup([
   UnitType.MissileSilo,
   UnitType.Port,
   UnitType.Factory,
+  UnitType.Airport,
 ] as const);
 
 export const BuildMenus = unitTypeGroup([
@@ -380,6 +388,7 @@ export const BuildMenus = unitTypeGroup([
 export const PlayerBuildable = unitTypeGroup([
   ...BuildMenus.types,
   UnitType.TransportShip,
+  UnitType.Airplane,
 ] as const);
 
 export type PlayerBuildableUnitType = (typeof PlayerBuildable.types)[number];
@@ -430,6 +439,13 @@ export interface UnitParamsMap {
   };
 
   [UnitType.Factory]: Record<string, never>;
+
+  [UnitType.Airport]: Record<string, never>;
+
+  [UnitType.Airplane]: {
+    troops?: number;
+    targetTile?: TileRef;
+  };
 
   [UnitType.MissileSilo]: Record<string, never>;
 
@@ -640,6 +656,8 @@ export interface Unit {
   updateWarshipState(update: Partial<WarshipState>): void;
   transportShipState(): TransportShipState;
   updateTransportShipState(update: Partial<TransportShipState>): void;
+  airplaneState(): AirplaneState;
+  updateAirplaneState(update: Partial<AirplaneState>): void;
   health(): number;
   modifyHealth(delta: number, attacker?: Player): void;
 

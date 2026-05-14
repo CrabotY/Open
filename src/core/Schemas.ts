@@ -32,6 +32,8 @@ export type Intent =
   | CancelAttackIntent
   | BoatAttackIntent
   | CancelBoatIntent
+  | AirAttackIntent
+  | CancelAirplaneIntent
   | AllianceRequestIntent
   | AllianceRejectIntent
   | AllianceExtensionIntent
@@ -59,6 +61,8 @@ export type SpawnIntent = z.infer<typeof SpawnIntentSchema>;
 export type BoatAttackIntent = z.infer<typeof BoatAttackIntentSchema>;
 export type EmbargoAllIntent = z.infer<typeof EmbargoAllIntentSchema>;
 export type CancelBoatIntent = z.infer<typeof CancelBoatIntentSchema>;
+export type AirAttackIntent = z.infer<typeof AirAttackIntentSchema>;
+export type CancelAirplaneIntent = z.infer<typeof CancelAirplaneIntentSchema>;
 export type AllianceRequestIntent = z.infer<typeof AllianceRequestIntentSchema>;
 export type AllianceRejectIntent = z.infer<typeof AllianceRejectIntentSchema>;
 export type BreakAllianceIntent = z.infer<typeof BreakAllianceIntentSchema>;
@@ -344,6 +348,17 @@ export const BoatAttackIntentSchema = z.object({
   dst: z.number(),
 });
 
+export const AirAttackIntentSchema = z.object({
+  type: z.literal("air"),
+  troops: z.number().nonnegative(),
+  dst: z.number(),
+});
+
+export const CancelAirplaneIntentSchema = z.object({
+  type: z.literal("cancel_airplane"),
+  unitID: z.number(),
+});
+
 export const AllianceRequestIntentSchema = z.object({
   type: z.literal("allianceRequest"),
   recipient: ID,
@@ -466,6 +481,8 @@ const IntentSchema = z.discriminatedUnion("type", [
   MarkDisconnectedIntentSchema,
   BoatAttackIntentSchema,
   CancelBoatIntentSchema,
+  AirAttackIntentSchema,
+  CancelAirplaneIntentSchema,
   AllianceRequestIntentSchema,
   AllianceRejectIntentSchema,
   BreakAllianceIntentSchema,

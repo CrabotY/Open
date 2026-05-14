@@ -1,6 +1,7 @@
 import { simpleHash, toInt, withinInt } from "../Util";
 import {
   AllUnitParams,
+  AirplaneState,
   MessageType,
   Player,
   Tick,
@@ -24,6 +25,7 @@ export class UnitImpl implements Unit {
   private _health: bigint;
   private _lastTile: TileRef;
   private _transportShipState: TransportShipState | undefined = undefined;
+  private _airplaneState: AirplaneState | undefined = undefined;
   private _warshipState: WarshipState | undefined = undefined;
   private _targetedBySAM = false;
   private _reachedTarget = false;
@@ -66,6 +68,9 @@ export class UnitImpl implements Unit {
     if (this._type === UnitType.TransportShip) {
       this._transportShipState = { isRetreating: false, troops: 0 };
     }
+    if (this._type === UnitType.Airplane) {
+      this._airplaneState = { isRetreating: false, troops: 0 };
+    }
     if ("patrolTile" in params) {
       this._warshipState = {
         state: "patrolling",
@@ -87,6 +92,7 @@ export class UnitImpl implements Unit {
       case UnitType.SAMLauncher:
       case UnitType.City:
       case UnitType.Factory:
+      case UnitType.Airport:
         this.mg.stats().unitBuild(_owner, this._type);
     }
   }
@@ -417,6 +423,36 @@ export class UnitImpl implements Unit {
     ) {
       this._transportShipState = {
         ...this._transportShipState,
+        isRetreating: update.isRetreating,
+      };
+      changed = true;
+    }
+    if (changed) {
+      this.mg.addUpdate(this.toUpdate());
+    }
+  }
+
+  airplaneState(): AirplaneState {
+    if (this._airplaneState === undefined) {
+      throw new Error("airplaneState called on non-airplane unit");
+    }
+    return {
+      isRetreating: this._airplaneState.isRetreating,
+      troops: this._troops,
+    };
+  }
+
+  updateAirplaneState(update: Partial<AirplaneState>): void {
+    if (this._airplaneState === undefined) {
+      throw new Error("updateAirplaneState called on non-airplane unit");
+    }
+    let changed = false;
+    if (
+      update.isRetreating !== undefined &&
+      this._airplaneState.isRetreating !== update.isRetreating
+    ) {
+      this._airplaneState = {
+        ...this._airplaneState,
         isRetreating: update.isRetreating,
       };
       changed = true;

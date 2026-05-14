@@ -158,6 +158,8 @@
     "build_name": "Name",
     "build_icon": "Icon",
     "build_desc": "Description",
+    "build_airport": "Airport",
+    "build_airport_desc": "Allows sending Airplanes to attack any territory, even across water and mountains. Each player can send up to 3 airplanes simultaneously.",
     "build_city": "City",
     "build_city_desc": "Increases your max population. Useful when you can't expand your territory or you're about to hit your population limit.",
     "build_factory": "Factory",
@@ -661,6 +663,8 @@
     "title": "Select Language"
   },
   "unit_type": {
+    "airport": "Airport",
+    "airplane": "Airplane",
     "boat": "Boat",
     "city": "City",
     "defense_post": "Defense Post",
@@ -977,7 +981,8 @@
     "unit_captured_by_enemy": "Your {unit} was captured by {name}",
     "captured_enemy_unit": "Captured {unit} from {name}",
     "unit_destroyed": "Your {unit} was destroyed",
-    "no_boats_available": "No boats available, max {max}"
+    "no_boats_available": "No boats available, max {max}",
+    "no_airplanes_available": "No airplanes available, max {max}"
   },
   "player_type": {
     "player": "Player",

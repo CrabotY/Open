@@ -6,6 +6,8 @@ import { AllianceExtensionExecution } from "./alliance/AllianceExtensionExecutio
 import { AllianceRejectExecution } from "./alliance/AllianceRejectExecution";
 import { AllianceRequestExecution } from "./alliance/AllianceRequestExecution";
 import { BreakAllianceExecution } from "./alliance/BreakAllianceExecution";
+import { AirplaneExecution } from "./AirplaneExecution";
+import { AirplaneRetreatExecution } from "./AirplaneRetreatExecution";
 import { AttackExecution } from "./AttackExecution";
 import { BoatRetreatExecution } from "./BoatRetreatExecution";
 import { ConstructionExecution } from "./ConstructionExecution";
@@ -73,6 +75,10 @@ export class Executor {
         return new SpawnExecution(this.gameID, player.info(), intent.tile);
       case "boat":
         return new TransportShipExecution(player, intent.dst, intent.troops);
+      case "air":
+        return new AirplaneExecution(player, intent.dst, intent.troops);
+      case "cancel_airplane":
+        return new AirplaneRetreatExecution(player, intent.unitID);
       case "allianceRequest":
         return new AllianceRequestExecution(player, intent.recipient);
       case "allianceReject":
